@@ -12,19 +12,27 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version that pubspec.yaml allows, and the newest one.
+        flutter: ["3.32.0", "3.x"]
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: ${{ matrix.flutter }}
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
-      - run: flutter analyze
+        if: matrix.flutter == '3.x'
+      # New versions report material.dart as deprecated, and old ones have no replacement.
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: flutter test demo
         working-directory: example
       - uses: actions/upload-artifact@v4
         with:
-          name: videos
+          name: videos-${{ matrix.flutter == '3.x' && 'newest' || 'oldest' }}
           path: example/build/demo
