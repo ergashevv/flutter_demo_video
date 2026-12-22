@@ -1,0 +1,19 @@
+name: flutter_demo_video
+description: Turn a short script into a polished demo video of your Flutter app. No simulator, screen recording or video editor.
+version: 0.1.0
+repository: https://github.com/ergashevv/flutter_demo_video
+topics: [video, demo, marketing, testing, automation]
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  meta: ^1.15.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
