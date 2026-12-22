@@ -1,4 +1,7 @@
 import 'dart:math' as math;
+// Flutter 3.32 does not export Brightness from widgets.dart.
+// ignore: unnecessary_import
+import 'dart:ui' show Brightness;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';

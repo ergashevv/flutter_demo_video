@@ -1,3 +1,7 @@
+// Flutter 3.32 does not export Brightness from widgets.dart.
+// ignore: unnecessary_import
+import 'dart:ui' show Brightness;
+
 import 'package:flutter/widgets.dart';
 
 /// The phone or tablet that the app is shown on. Sizes are in logical pixels.
